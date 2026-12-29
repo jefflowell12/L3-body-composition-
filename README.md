@@ -12,7 +12,7 @@ It is a single file, `index.html`. There is nothing to install.
 
 ## Status
 
-Unvalidated research prototype. Not for clinical decisions. Accuracy testing so far used simulated screenshots from two public scans. The details are on the page under "How it works, and how accurate it is."
+Unvalidated research prototype. Not for clinical decisions. Accuracy testing so far used simulated screenshots from eight public scans, compared with TotalSegmentator on the original CT data. Real screenshots have not been tested yet. The details are on the page under "How it works, and how accurate it is."
 
 ## Updating
 
