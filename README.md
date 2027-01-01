@@ -10,7 +10,7 @@ Developed by Jeffrey Lowell, MD, PhD.
 
 Open `index.html` in a current browser. There is nothing to install, and the page works without an internet connection. An example scan is included.
 
-The page guides the reader through seven steps: load the screenshot, remove identifying information, enter the display window, confirm the ruler, label the scan, confirm the tissue outlines, and save the results as CSV.
+The page guides the reader through seven steps: load the screenshot, remove identifying information, enter the display window, confirm the ruler, label the scan, confirm the tissue outlines, and save the results as CSV. The cleaned image can be saved too, as a PNG.
 
 ## Accuracy
 
@@ -35,19 +35,30 @@ The page raises warnings but never changes an outline or a measurement on its ow
 - **Slice level**, estimated from the one image. Mean error was 7.4 mm in 57 patients from other hospitals. The reader must still confirm L3 on the sagittal view.
 - **Slice position between scans** of the same study ID.
 
+## Saved images
+
+- **Two copies.** A plain PNG and one with the tissue colors. Both have the results and scan details printed in the top left corner, on black space beside the patient.
+- **Reading a scan again.** Open the plain PNG on the first step. The page removes the label and fills in the window, ruler, and scan details. In testing, 80 saved images from 20 patients gave back identical pixels and areas.
+- **Keep the file as saved.** Resizing it, converting it to JPEG, or pasting it into another program changes the pixels. Such a copy can still be read, but areas then differed by about 1% on average and by up to 15%.
+- **The copy with colors** is for review and figures. It cannot be read again.
+
 ## Privacy
 
-- Images are processed in the browser. They are not uploaded or stored, and the page is set to block all outside connections.
-- Saved readings (numbers and study codes) stay in that browser until cleared.
-- **Never add screenshots, CSV exports, or any patient information to this repository.**
+- Images are processed in the browser. They are not uploaded, and the page is set to block all outside connections.
+- An image is kept only if the reader saves it, and only the cleaned version can be saved.
+- A full scan date is an identifier under the [HIPAA Safe Harbor rule](https://www.hhs.gov/hipaa/for-professionals/special-topics/de-identification/index.html). The Label step can print the full date, the year only, or no date. Use "year only" or "not shown" for any image that will be shared.
+- Readings (numbers and the details typed on the Label step) stay in that browser until cleared. The CSV keeps the full scan date if one was entered.
+- **Never add screenshots, saved scans, CSV exports, or any patient information to this repository.**
 
 ## Version
+
+App version 1.3 (1/1/2027): saves the cleaned image as a labeled PNG and opens it again. The Label step adds scan date, sex, age, weight (with BMI), series and image number, contrast phase, and slice thickness. Ten new columns are saved with each reading.
 
 App version 1.2 (12/30/2026): outline confidence, slice level check, and comparison of slice position between scans of one patient. Six new columns are saved with each reading.
 
 App version 1.1 (12/30/2026): new interface, no outside connections, quality checks and app version saved with each reading.
 
-The measuring method is unchanged since version 1.0, locked 12/29/2026. Forty test readings gave identical areas in versions 1.0 and 1.2.
+The measuring method is unchanged since version 1.0, locked 12/29/2026. Forty test readings gave identical areas in versions 1.0 and 1.3.
 
 ## Credits
 
