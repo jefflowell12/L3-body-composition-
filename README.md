@@ -10,7 +10,7 @@ Developed by Jeffrey Lowell, MD, PhD.
 
 Open `index.html` in a current browser. There is nothing to install, and the page works without an internet connection. An example scan is included.
 
-The page guides the reader through seven steps: load the screenshot, remove identifying information, enter the display window, confirm the ruler, label the scan, confirm the tissue outlines, and save the results as CSV. The cleaned image can be saved too, as a PNG.
+The page guides the reader through seven steps: load the screenshot, remove identifying information, confirm the display window, confirm the ruler, label the scan, confirm the tissue outlines, and save the results as CSV. The cleaned image can be saved too, as a PNG.
 
 ## Accuracy
 
@@ -35,6 +35,13 @@ The page raises warnings but never changes an outline or a measurement on its ow
 - **Slice level**, estimated from the one image. Mean error was 7.4 mm in 57 patients from other hospitals. The reader must still confirm L3 on the sagittal view.
 - **Slice position between scans** of the same study ID.
 
+## Text read from the screenshot
+
+Before any text is erased, the page reads the number beside the ruler and looks for the display window, CT date, series, image number, slice thickness, and IV contrast. It shows each piece of text it used, and the reader confirms or corrects the entry. All other text, such as names, record numbers, and birth dates, is dropped. The pieces themselves are never saved.
+
+- **Ruler length.** Of 200 simulated screenshots with varied fonts, sizes, and colors, 190 were read correctly, 10 were left for the reader to type, and none were misread.
+- **Window and scan details.** Of 3,367 details in 600 simulated screenshots with ten viewer layouts, 96.6% were filled in correctly, 3.3% were left for the reader to type, and 0.1% were wrong. No piece contained part of a name, record number, or birth date. Real viewers vary more, so some details will be missed.
+
 ## Saved images
 
 - **Two copies.** A plain PNG and one with the tissue colors. Both have the results and scan details printed in the top left corner, on black space beside the patient.
@@ -46,11 +53,13 @@ The page raises warnings but never changes an outline or a measurement on its ow
 
 - Images are processed in the browser. They are not uploaded, and the page is set to block all outside connections.
 - An image is kept only if the reader saves it, and only the cleaned version can be saved.
-- A full scan date is an identifier under the [HIPAA Safe Harbor rule](https://www.hhs.gov/hipaa/for-professionals/special-topics/de-identification/index.html). The Label step can print the full date, the year only, or no date. Use "year only" or "not shown" for any image that will be shared.
-- Readings (numbers and the details typed on the Label step) stay in that browser until cleared. The CSV keeps the full scan date if one was entered.
+- A full scan date is an identifier under the [HIPAA Safe Harbor rule](https://www.hhs.gov/hipaa/for-professionals/special-topics/de-identification/index.html). Saved images show the scan date and the study ID, in print and as text inside the file, so keep them with the study's other protected files.
+- Readings (numbers and the details typed on the Label step) stay in that browser until cleared. The CSV holds the full scan date.
 - **Never add screenshots, saved scans, CSV exports, or any patient information to this repository.**
 
 ## Version
+
+App version 1.4 (1/1/2027): shorter Label step, limited to what the viewer shows (study ID, reader initials, scan date, series and image number, IV contrast, slice thickness). The ruler length, display window, and scan details are read from the screenshot where possible and confirmed by the reader. The CSV drops the fields that are no longer asked for. Readings saved by earlier versions keep them.
 
 App version 1.3 (1/1/2027): saves the cleaned image as a labeled PNG and opens it again. The Label step adds scan date, sex, age, weight (with BMI), series and image number, contrast phase, and slice thickness. Ten new columns are saved with each reading.
 
@@ -58,7 +67,7 @@ App version 1.2 (12/30/2026): outline confidence, slice level check, and compari
 
 App version 1.1 (12/30/2026): new interface, no outside connections, quality checks and app version saved with each reading.
 
-The measuring method is unchanged since version 1.0, locked 12/29/2026. Forty test readings gave identical areas in versions 1.0 and 1.3.
+The measuring method is unchanged since version 1.0, locked 12/29/2026. Forty test readings gave identical areas in versions 1.0 and 1.4.
 
 ## Credits
 
